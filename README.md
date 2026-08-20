@@ -11,24 +11,42 @@ The analysis evaluates peak shopping windows, department velocities, basket comp
 
 The data flows through a modern modular analytics pipeline:
 
-```mermaid
-graph LR
-    Raw[Raw CSVs data/raw]
-    Clean[Python Cleaning python/data_cleaning.py]
-    SQL[SQL Analytics Layer sql/]
-    Excel[Excel Workbook excel/]
-    PBI[Power BI powerbi/]
-    Tab[Tableau tableau/]
-    Insights[Business Insights insights.md]
-    
-    Raw --> Clean
-    Clean --> SQL
-    Clean --> Excel
-    Clean --> PBI
-    Clean --> Tab
-    PBI --> Insights
-    Tab --> Insights
+```text
+                         ┌──────────────┐
+                         │ Raw Dataset  │
+                         └──────┬───────┘
+                                │
+                    ┌───────────▼───────────┐
+                    │ Data Cleaning & Prep  │
+                    │ Python / Pandas       │
+                    └───────────┬───────────┘
+                                │
+              ┌─────────────────┼─────────────────┐
+              │                 │                 │
+        ┌─────▼─────┐    ┌──────▼─────┐    ┌──────▼─────┐
+        │    SQL    │    │   Excel    │    │Power Query │
+        │ Analytics │    │ Analysis   │    │Transform.  │
+        └─────┬─────┘    └──────┬─────┘    └──────┬─────┘
+              │                 │                 │
+              └─────────────────┼─────────────────┘
+                                │
+                       ┌────────▼────────┐
+                       │ BI Data Model   │
+                       └────────┬────────┘
+                                │
+                       ┌────────▼────────┐
+                       │                 │
+                ┌──────▼──────┐   ┌──────▼──────┐
+                │  Power BI   │   │   Tableau   │
+                │  Dashboard  │   │  Dashboard  │
+                └──────┬──────┘   └──────┬──────┘
+                       │                 │
+                       └────────┬────────┘
+                                ▼
+                       Business Insights
+                       & Recommendations
 ```
+
 
 1. **Extraction & Cleaning (Python)**: Auto-standardizes columns, executes memory optimizations (downcasting data types, categorical mapping), and outputs data partitions.
 2. **Database Schema Modeling (SQL)**: Creates MySQL-compatible relational schemas, enforces referential integrity constraints, and aggregates business KPIs.
@@ -112,6 +130,35 @@ The analytical results compiled from the sample dataset are summarized below:
 | **Peak Shopping Hour** | 10:00 AM | Max orders count by Hour slice |
 | **Peak Shopping Day** | Sunday | Max orders count by DOW slice |
 | **Top Department** | Produce | 181,727 unique orders |
+
+---
+
+## Visual Analytics Gallery
+
+To provide instant visibility for stakeholders and recruiters, the project includes these 6 core charts generated from the pipeline:
+
+### 1. Daily Activity Surge Heatmap
+Tracks transaction volumes across weekdays and hours to identify operational surge peaks.
+![Day of Week vs Hour Heatmap](outputs/charts/dow_hour_heatmap.png)
+
+### 2. Rolling Order Volume & Trends
+Smoothes daily order volumes using a 7-day rolling window to show customer purchase frequencies.
+![7-Day Rolling Order Average](outputs/charts/rolling_order_volume.png)
+
+### 3. Top 10 Most Ordered Products
+Highlights product velocity and staple demand.
+![Top 10 Products](outputs/charts/top_products.png)
+
+### 4. Order Volume & Reorder Rates by Department
+Summarizes item counts per category and indicates which department drives the highest repeat loyalty.
+
+| Department Volume | Department Reorder Rate |
+|---|---|
+| ![Department Volume](outputs/charts/department_volume.png) | ![Department Reorder Rate](outputs/charts/department_reorder_rate.png) |
+
+### 5. Basket Size Distribution
+Displays checkout item counts per order.
+![Basket Size Distribution](outputs/charts/basket_size_distribution.png)
 
 ---
 
