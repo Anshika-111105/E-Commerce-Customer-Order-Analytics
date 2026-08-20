@@ -1,8 +1,6 @@
 import pandas as pd
 import numpy as np
 
-# Reuse the same logic as the notebook's optimized function for testing
-
 def optimize_dtypes(df):
     import pandas as _pd
     df = df.copy()
@@ -37,7 +35,7 @@ def optimize_dtypes(df):
             pass
     return df
 
-# Small test dataframe with various types
+
 pdf = pd.DataFrame({
     'a_int': np.array([1,2,3,4], dtype=np.int64),
     'b_uint_like': np.array([0,1,2,3], dtype=np.int64),

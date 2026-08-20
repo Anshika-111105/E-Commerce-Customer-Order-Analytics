@@ -1,13 +1,12 @@
 import pandas as pd
 import os
 
-# Compute data directory relative to this script file so script works
-# regardless of current working directory when invoked
+
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data"))
 SAMPLED = os.path.join(BASE_DIR, "sampled_order_ids.txt")
 IN = os.path.join(BASE_DIR, "order_products__prior.csv")
 OUT = os.path.join(BASE_DIR, "order_products__prior_final.csv")
-CHUNKSIZE = 200000
+CHUNKSIZE = 200000  
 
 if not os.path.exists(SAMPLED):
     raise SystemExit(f"Sampled order ids file not found: {SAMPLED}")
